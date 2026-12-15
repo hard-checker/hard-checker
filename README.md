@@ -10,7 +10,7 @@ Windows 10 and 11, 64-bit. One file, no installation. 14 languages.
 
 ## What it does
 
-- Reads 173 settings of the PC in about two seconds.
+- Reads 174 settings of the PC in about two seconds.
 - Shows what is fine, what has to change and what you check yourself, for the product you picked.
 - Gives short numbered steps with the exact menu path in Windows or the BIOS.
 - Prepares a report for support; it goes to the clipboard only when you press "Copy report".
@@ -42,7 +42,7 @@ Windows 10 и 11, 64-бит. Один файл, без установки. 14 я
 
 ## Что делает
 
-- Читает 173 параметра ПК примерно за две секунды.
+- Читает 174 параметра ПК примерно за две секунды.
 - Показывает для выбранного товара, что в порядке, что нужно поменять и что вы проверяете сами.
 - Даёт короткие шаги с точным путём по меню Windows или BIOS.
 - Готовит отчёт для поддержки; он попадает в буфер обмена, только когда вы нажали «Скопировать отчёт».
