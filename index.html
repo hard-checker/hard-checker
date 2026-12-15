@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard Checker — is your PC ready for the product you picked?</title>
+<meta name="description" content="Hard Checker reads 173 settings of a Windows PC in about two seconds and shows what stands in the way of the product you picked from the HardCheats catalog, with plain steps to fix it. One file, no installation, nothing saved on your PC.">
+<link rel="canonical" href="https://hard-checker.github.io/hard-checker/">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:title" content="Hard Checker">
+<meta property="og:description" content="Checks whether your PC is ready for the product you picked and shows what to change.">
+<meta property="og:image" content="https://hard-checker.github.io/hard-checker/assets/en-answer.png">
+<meta property="og:type" content="website">
+<style>
+@font-face { font-family: "Unbounded"; src: url("assets/Unbounded-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+:root {
+  --bg: #09090B; --surface: #111114; --raised: #18181D; --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.14);
+  --text: #F4F4F6; --text-2: #A6A6B0; --text-3: #8C8C99; --accent: #B9A5F5; --accent-2: #D9CCFF; --on-accent: #0B0A10;
+  --ok: #2BE38F; --warn: #F5B83D;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+body { margin: 0; font: 16px/1.6 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-2); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header.top { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+header.top img { width: 30px; height: 30px; border-radius: 7px; }
+header.top .name { font-family: Unbounded, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .01em; }
+header.top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+header.top nav a { color: var(--text-2); text-decoration: none; }
+header.top nav a:hover { color: var(--text); }
+h1, h2 { font-family: Unbounded, sans-serif; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.2vw, 52px); }
+h1 em { font-style: normal; color: var(--warn); }
+h2 { font-size: clamp(22px, 3vw, 30px); }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0; }
+.hero { padding: 44px 0 30px; }
+.hero .lead { color: var(--text-2); font-size: 18px; max-width: 46em; margin-top: 18px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-2); color: var(--on-accent); }
+.btn.ghost { border: 1px solid var(--line-2); color: var(--text); }
+.btn.ghost:hover { border-color: rgba(255,255,255,.3); }
+.facts { color: var(--text-3); font-size: 14px; margin-top: 14px; }
+.shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-2); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.hero .shot { margin-top: 38px; }
+section { padding: 46px 0; border-top: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.card .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(185,165,245,.14); color: var(--accent-2); font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+.card p { color: var(--text-2); font-size: 15px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin-top: 26px; }
+ul.plain { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+ul.plain li { padding-left: 26px; position: relative; color: var(--text-2); }
+ul.plain li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+ul.plain li.note::before { background: var(--warn); }
+ul.plain b { color: var(--text); font-weight: 600; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+.nums div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.nums b { display: block; font-family: Unbounded, sans-serif; font-size: 26px; font-weight: 600; }
+.nums span { color: var(--text-2); font-size: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.lang { color: var(--text-3); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--text-3); font-size: 14px; }
+@media (max-width: 820px) { .steps, .two, .nums { grid-template-columns: 1fr; } header.top nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="assets/icon.png" alt="" width="30" height="30">
+  <span class="name">Hard Checker</span>
+  <nav>
+    <a href="#ru" lang="ru">По-русски</a>
+    <a href="https://hardcheats.gg/catalog">Catalog</a>
+    <a href="https://hardcheats.gg">hardcheats.gg</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Is your PC ready for the product you picked? <em>Find out in two seconds.</em></h1>
+  <p class="lead">Hard Checker is a small Windows tool from <a href="https://hardcheats.gg">HardCheats</a>. Pick a product from the catalog, and it reads your PC and tells you exactly what stands in the way of that product and what to press to fix it.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/hard-checker/hard-checker/releases/latest/download/HardChecker.exe">Download HardChecker.exe</a>
+    <a class="btn ghost" href="https://hardcheats.gg/catalog">Open the HardCheats catalog</a>
+  </div>
+  <p class="facts">Windows 10 and 11, 64-bit · one file, no installation · free · 14 languages</p>
+  <img class="shot" src="assets/en-answer.png" width="1280" height="800" alt="Hard Checker showing that one visit to the BIOS is left before launch, with numbered steps">
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="card"><span class="n">1</span><h3>Pick the game and the product</h3><p>Search or choose a game, then a product. Each card already shows how your PC compares with the developer's requirements.</p></div>
+    <div class="card"><span class="n">2</span><h3>Read the answer</h3><p>One screen: what is fine, what has to change, and what the tool cannot see and you check yourself.</p></div>
+    <div class="card"><span class="n">3</span><h3>Follow the steps</h3><p>Short numbered steps with the exact menu path in Windows or the BIOS. Stuck? Copy the report and send it to support.</p></div>
+  </div>
+  <div class="two">
+    <img class="shot" src="assets/en-welcome.png" width="1280" height="800" alt="The start screen: a search box, quick picks and the list of games" loading="lazy">
+    <img class="shot" src="assets/en-products.png" width="1280" height="800" alt="Products of one game, each card with the result for this PC" loading="lazy">
+  </div>
+  <div class="two">
+    <img class="shot" src="assets/en-steps.png" width="1280" height="800" alt="Numbered steps for one visit to the BIOS, with the keys to press" loading="lazy">
+    <img class="shot" src="assets/en-checks.png" width="1280" height="800" alt="The list of all checks with counters and a search box" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>What it does on your PC, and what it does not</h2>
+  <ul class="plain">
+    <li><b>It saves nothing.</b> No settings, no reports, no cache. Close it and nothing is left behind.</li>
+    <li><b>It sends nothing about your PC.</b> The report goes to the clipboard only when you press “Copy report”, and you decide where to paste it.</li>
+    <li><b>The only thing it downloads</b> is the product catalog and the cover pictures, from this GitHub page. It also asks github.com for the time to see whether your clock is right.</li>
+    <li><b>It opens the shop's site only when you press a link:</b> the product's page or its guide, in your browser.</li>
+    <li><b>It does not update itself.</b> When a newer version is out, a mark appears at the top; pressing it downloads the new file in your browser.</li>
+    <li><b>The check only reads.</b> It needs administrator rights because Windows hides some settings (Secure Boot, BitLocker, Defender) from ordinary programs.</li>
+    <li class="note"><b>Three buttons under “Tools” do change Windows:</b> network reset, UAC and Hyper-V. Each asks for confirmation, and nothing happens until you press it yourself.</li>
+    <li class="note"><b>It never turns protection off for you.</b> For Defender, Secure Boot or core isolation it opens the right place in Windows and gives the steps.</li>
+  </ul>
+  <div class="nums">
+    <div><b>173</b><span>settings read on every check</span></div>
+    <div><b>≈ 2 s</b><span>for the whole check</span></div>
+    <div><b>290+</b><span>products in the catalog</span></div>
+    <div><b>85</b><span>games</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Where the products are</h2>
+  <p class="lead" style="color:var(--text-2);max-width:46em;margin-top:14px">Hard Checker does not sell or contain any product. Products, their requirements and full guides live on the shop's site.</p>
+  <div class="links">
+    <a class="btn ghost" href="https://hardcheats.gg">hardcheats.gg</a>
+    <a class="btn ghost" href="https://hardcheats.gg/catalog">Catalog of games and products</a>
+  </div>
+</section>
+
+<section id="ru" lang="ru">
+  <p class="lang">Русский</p>
+  <h2>Hard Checker: готов ли ваш ПК к выбранному товару</h2>
+  <p class="lead" style="color:var(--text-2);max-width:46em;margin-top:14px">Hard Checker — небольшая программа для Windows от магазина <a href="https://hardcheats.gg/ru">HardCheats</a>. Выберите товар из каталога: программа прочитает ПК и скажет, что мешает запуску именно этого товара и что куда нажать, чтобы это исправить.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/hard-checker/hard-checker/releases/latest/download/HardChecker.exe">Скачать HardChecker.exe</a>
+    <a class="btn ghost" href="https://hardcheats.gg/ru/catalog">Открыть каталог HardCheats</a>
+  </div>
+  <p class="facts">Windows 10 и 11, 64-бит · один файл, без установки · бесплатно · 14 языков</p>
+
+  <div class="steps">
+    <div class="card"><span class="n">1</span><h3>Выберите игру и товар</h3><p>Найдите игру поиском или в списке, затем товар. На карточке сразу видно, как ваш ПК соотносится с требованиями разработчика.</p></div>
+    <div class="card"><span class="n">2</span><h3>Прочитайте ответ</h3><p>Один экран: что в порядке, что нужно поменять и что программа не видит — это вы проверяете сами.</p></div>
+    <div class="card"><span class="n">3</span><h3>Сделайте по шагам</h3><p>Короткие шаги с точным путём по меню Windows или BIOS. Не получается — скопируйте отчёт и отправьте в поддержку.</p></div>
+  </div>
+  <div class="two">
+    <img class="shot" src="assets/ru-welcome.png" width="1280" height="800" alt="Первый экран: поиск, быстрый выбор и список игр" loading="lazy">
+    <img class="shot" src="assets/ru-products.png" width="1280" height="800" alt="Список товаров по играм, на каждой карточке ответ для этого ПК" loading="lazy">
+  </div>
+  <div class="two">
+    <img class="shot" src="assets/ru-answer.png" width="1280" height="800" alt="Ответ по товару: остался один заход в BIOS" loading="lazy">
+    <img class="shot" src="assets/ru-steps.png" width="1280" height="800" alt="Шаги по порядку для одного захода в BIOS, с клавишами" loading="lazy">
+  </div>
+
+  <h3 style="margin-top:34px">Что программа делает на ПК и чего не делает</h3>
+  <ul class="plain">
+    <li><b>Ничего не сохраняет.</b> Ни настроек, ни отчётов, ни кэша.</li>
+    <li><b>Ничего не отправляет о вашем ПК.</b> Отчёт попадает в буфер обмена, только когда вы нажали «Скопировать отчёт».</li>
+    <li><b>Скачивает только</b> каталог товаров и обложки с этой страницы GitHub. Ещё спрашивает у github.com время, чтобы проверить часы.</li>
+    <li><b>Сайт магазина открывает, только когда вы нажали ссылку:</b> страницу товара или его инструкцию, в вашем браузере.</li>
+    <li><b>Сама не обновляется.</b> Когда выходит новая версия, вверху появляется плашка; нажатие скачивает новый файл в браузере.</li>
+    <li><b>Проверка только читает.</b> Права администратора нужны, потому что часть настроек Windows обычным программам не видна.</li>
+    <li class="note"><b>Три кнопки в «Инструментах» меняют Windows:</b> сброс сети, UAC и Hyper-V. Каждая спрашивает подтверждение.</li>
+    <li class="note"><b>Защиту за вас не выключает.</b> Для Защитника, Secure Boot и изоляции ядра открывает нужное место в Windows и даёт шаги.</li>
+  </ul>
+  <div class="links">
+    <a class="btn ghost" href="https://hardcheats.gg/ru">hardcheats.gg</a>
+    <a class="btn ghost" href="https://hardcheats.gg/ru/catalog">Каталог игр и товаров</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  Hard Checker · made for <a href="https://hardcheats.gg">hardcheats.gg</a> · <a href="https://github.com/hard-checker/hard-checker/releases">All versions</a>
+</footer>
+
+</div>
+</body>
+</html>
