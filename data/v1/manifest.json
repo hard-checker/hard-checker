@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated": "2026-12-15",
-  "tool": "1.0.0",
-  "catalog": {"file": "catalog.12511f98dfc5dcec.json", "sha256": "12511f98dfc5dcecdf261219f7832fc5bc834f91685f384730530e930d413ed1", "size": 617396},
-  "icons": {"file": "icons.ad213bf5092b7f09.pack", "sha256": "ad213bf5092b7f09a92159cd5ba326d62c10c88a14c76a10d3bd89d2999d60b2", "size": 147404},
+  "tool": "1.1.0",
+  "catalog": {"file": "catalog.8889c71b3cac2cac.json", "sha256": "8889c71b3cac2cac9de0ae28a7a95938ac53d8f01624fc350514effe7a1ff299", "size": 632136},
+  "icons": {"file": "icons.4ced7f301ce0074e.pack", "sha256": "4ced7f301ce0074e172af7662bedd5245f810d956b61dd288460baa4d486dd3c", "size": 149074},
   "covers": [
     {"id": "abi-ancient-radar", "file": "covers/abi-ancient-radar.f58a8108ec52a062.webp", "size": 1608},
     {"id": "abi-dullwave", "file": "covers/abi-dullwave.09859294a52a72ef.webp", "size": 2822},
@@ -167,6 +167,7 @@
     {"id": "hell-let-loose-vietnam-mason", "file": "covers/hell-let-loose-vietnam-mason.a54617ac5c6e8490.webp", "size": 2942},
     {"id": "hell-let-loose-vietnam-rie-dma", "file": "covers/hell-let-loose-vietnam-rie-dma.bc19547641094106.webp", "size": 2980},
     {"id": "hood-warfare-2-snaw-dma", "file": "covers/hood-warfare-2-snaw-dma.28c0f453a6d5f6df.webp", "size": 2224},
+    {"id": "hunger-ghost", "file": "covers/hunger-ghost.92ecb8ac391e716d.webp", "size": 6096},
     {"id": "hunt-ancient", "file": "covers/hunt-ancient.c93a1e29f5bead25.webp", "size": 2050},
     {"id": "hunt-klar", "file": "covers/hunt-klar.3de830fd24aba031.webp", "size": 2906},
     {"id": "hunt-mason", "file": "covers/hunt-mason.0bef38e3e993e3bc.webp", "size": 3312},
