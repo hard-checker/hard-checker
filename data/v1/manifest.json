@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-12-17",
   "tool": "1.2.0",
-  "catalog": {"file": "catalog.4907ac4821ab0071.json", "sha256": "4907ac4821ab0071b6c80321338b230916a4739b581edfc6dc2dbb9de1aee25e", "size": 631604},
+  "catalog": {"file": "catalog.570e12272c69d623.json", "sha256": "570e12272c69d623a26bb98af0957c5b2afff6f7ddecf556bb2936cec4f16824", "size": 633031},
   "icons": {"file": "icons.4ced7f301ce0074e.pack", "sha256": "4ced7f301ce0074e172af7662bedd5245f810d956b61dd288460baa4d486dd3c", "size": 149074},
   "covers": [
     {"id": "abi-ancient-radar", "file": "covers/abi-ancient-radar.f58a8108ec52a062.webp", "size": 1608},
@@ -217,6 +217,7 @@
     {"id": "rob-run-fecurity", "file": "covers/rob-run-fecurity.81af31b2b97faaad.webp", "size": 3124},
     {"id": "rob-run-ghost", "file": "covers/rob-run-ghost.713580db174dac7e.webp", "size": 7558},
     {"id": "rob-run-ghost-esp", "file": "covers/rob-run-ghost-esp.5a652b3f6b71eef8.webp", "size": 6244},
+    {"id": "rob-run-hit", "file": "covers/rob-run-hit.a1d8ec7651319149.webp", "size": 2236},
     {"id": "rob-run-kernaim", "file": "covers/rob-run-kernaim.fcd8e1268f0b3c41.webp", "size": 2168},
     {"id": "rob-run-lacoste", "file": "covers/rob-run-lacoste.44d3a8544b492802.webp", "size": 2034},
     {"id": "rob-run-mason-internal", "file": "covers/rob-run-mason-internal.600ad4ab2dac9b3e.webp", "size": 2782},
