@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-12-17",
   "tool": "1.2.0",
-  "catalog": {"file": "catalog.b923718594d8d1ef.json", "sha256": "b923718594d8d1efed2d7581ec8e649f83e1717988a96459614aadfdb2d65e64", "size": 635185},
+  "catalog": {"file": "catalog.4907ac4821ab0071.json", "sha256": "4907ac4821ab0071b6c80321338b230916a4739b581edfc6dc2dbb9de1aee25e", "size": 631604},
   "icons": {"file": "icons.4ced7f301ce0074e.pack", "sha256": "4ced7f301ce0074e172af7662bedd5245f810d956b61dd288460baa4d486dd3c", "size": 149074},
   "covers": [
     {"id": "abi-ancient-radar", "file": "covers/abi-ancient-radar.f58a8108ec52a062.webp", "size": 1608},
