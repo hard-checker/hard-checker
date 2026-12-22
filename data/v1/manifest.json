@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-12-22",
   "tool": "1.2.0",
-  "catalog": {"file": "catalog.8d186b7424eb77cc.json", "sha256": "8d186b7424eb77cce363b53329efd05235352bcf8c23bbc63395b90ad2235ba5", "size": 634526},
+  "catalog": {"file": "catalog.9a76f7a018f81eaf.json", "sha256": "9a76f7a018f81eaf20c8af48e3a1955c265df06492a4e8c1f1e59a29f03fe245", "size": 635980},
   "icons": {"file": "icons.8ef587ea70a02860.pack", "sha256": "8ef587ea70a02860dfeaf2ffd699b68a1a3fcb5423c1643a50f41100dd5adc2d", "size": 149014},
   "covers": [
     {"id": "abi-ancient-radar", "file": "covers/abi-ancient-radar.f58a8108ec52a062.webp", "size": 1608},
@@ -215,6 +215,7 @@
     {"id": "rob-run-arcane", "file": "covers/rob-run-arcane.484b270b32c0938f.webp", "size": 5100},
     {"id": "rob-run-dullwave", "file": "covers/rob-run-dullwave.3a3ef48f095abce2.webp", "size": 3100},
     {"id": "rob-run-fecurity", "file": "covers/rob-run-fecurity.81af31b2b97faaad.webp", "size": 3124},
+    {"id": "rob-run-fractal", "file": "covers/rob-run-fractal.64e4c61f792bbad7.webp", "size": 3936},
     {"id": "rob-run-ghost", "file": "covers/rob-run-ghost.713580db174dac7e.webp", "size": 7558},
     {"id": "rob-run-ghost-esp", "file": "covers/rob-run-ghost-esp.5a652b3f6b71eef8.webp", "size": 6244},
     {"id": "rob-run-hit", "file": "covers/rob-run-hit.a1d8ec7651319149.webp", "size": 2236},
